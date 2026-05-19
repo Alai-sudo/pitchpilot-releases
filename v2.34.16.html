@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PitchPilot — Release Notes v2.11.0 → v2.34.16</title>
+<style>
+  :root {
+    --fg: #1a1a1a;
+    --fg-soft: #555;
+    --fg-muted: #888;
+    --bg: #fafafa;
+    --card: #fff;
+    --accent: #d97706;
+    --border: #e5e5e5;
+    --code-bg: #f3f3f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #e8e8e8;
+      --fg-soft: #b0b0b0;
+      --fg-muted: #888;
+      --bg: #0e0e0e;
+      --card: #181818;
+      --accent: #f59e0b;
+      --border: #2a2a2a;
+      --code-bg: #1f1f1f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  header .eyebrow {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  header .meta {
+    color: var(--fg-muted);
+    font-size: 14px;
+  }
+  .lang-tabs {
+    display: flex;
+    gap: 4px;
+    margin: 32px 0 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .lang-tabs button {
+    background: none;
+    border: none;
+    padding: 10px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--fg-soft);
+    border-bottom: 2px solid transparent;
+    font-family: inherit;
+  }
+  .lang-tabs button.active {
+    color: var(--fg);
+    border-bottom-color: var(--accent);
+    font-weight: 500;
+  }
+  .lang { display: none; }
+  .lang.active { display: block; }
+  h2 {
+    margin: 40px 0 12px;
+    font-size: 20px;
+    font-weight: 600;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2 .ver {
+    color: var(--fg-muted);
+    font-size: 13px;
+    font-weight: 400;
+    margin-left: 8px;
+  }
+  ul { padding-left: 22px; margin: 8px 0 16px; }
+  li { margin: 6px 0; color: var(--fg-soft); }
+  li strong { color: var(--fg); font-weight: 500; }
+  p { margin: 12px 0; color: var(--fg-soft); }
+  code {
+    background: var(--code-bg);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 0.9em;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+  .footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--fg-muted);
+    font-size: 14px;
+  }
+  .footer a { color: var(--accent); text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+  .check {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Release Notes</div>
+  <h1>PitchPilot v2.11.0 → v2.34.16</h1>
+  <div class="meta">2026-05-12 → 2026-05-19 · 7 days · 35+ shipped changes</div>
+</header>
+
+<div class="lang-tabs" role="tablist">
+  <button class="active" data-lang="zh" type="button">中文</button>
+  <button data-lang="en" type="button">English</button>
+</div>
+
+<!-- ============================================================ -->
+<!-- ZH                                                            -->
+<!-- ============================================================ -->
+<div class="lang active" data-lang="zh">
+
+<p>过去一周 PP 集中迭代了"生成质量、演讲交付、对话体验、安全与稳定性"四条线。下面按对你使用感受最直接的影响来列，工程内部的版本号附在每条后面作为索引。</p>
+
+<h2>生成质量：素材更真实、流程更专业</h2>
+<ul>
+  <li><strong>真实图片搜索（pp-image-search）</strong> — 当 slide 需要照片时，自动从 Unsplash / Pexels / Wikimedia Commons 找真实照片，附摄影师署名和授权信息。不再依赖纯插画/纯色块。 <span style="color:var(--fg-muted)">v2.15.0</span></li>
+  <li><strong>真实品牌 logo（pp-brand-assets）</strong> — 提到 Microsoft、Salesforce 这类第三方公司时，自动缓存它们的真实 logo，license 自动追踪。 <span style="color:var(--fg-muted)">v2.14.0</span></li>
+  <li><strong>5 个新输出格式</strong> — 海报、易拉宝、宣传册、社交卡片、视频关键帧。除了 deck，PP 现在可以产出这些品类的视觉物料。 <span style="color:var(--fg-muted)">v2.15.0</span></li>
+  <li><strong>每张 slide 自带讲稿</strong> — 写 slide 同时生成对应的 speaker notes，预览面板里有专用的 PowerPoint 样式备注栏。 <span style="color:var(--fg-muted)">v2.15.0 / v2.16.0</span></li>
+  <li><strong>团队模式默认开</strong> — 写手、行业研究员、受众分析师、叙事架构师、视觉设计师、备注撰稿人 6 个专家 tulpa 协同工作。复杂选题更稳，赶时间自动并发。 <span style="color:var(--fg-muted)">v2.22.0 + v2.34.10</span></li>
+  <li><strong>每页样式独立判断</strong> — 不再"一种模式套全 deck"，按内容密度自动选 cinematic（聚焦）或 slidedoc（详尽）。 <span style="color:var(--fg-muted)">v2.34.10</span></li>
+  <li><strong>14 条静默质量自检</strong> — Big Idea / 数据可追溯 / 字号对比度（WCAG）/ 多干系人覆盖 / 行业惯例 / 视口适配 等，问题自动改，改不掉的会用一句平实的话告诉你哪一页。 <span style="color:var(--fg-muted)">v2.13.0 起，v2.21.0 完整</span></li>
+  <li><strong>5 个垂直行业模板</strong> — 医疗、金融、政府、制造、企业 SaaS，每个行业的"潜规则、规避雷区、强制内容"都内置参考。 <span style="color:var(--fg-muted)">v2.21.0</span></li>
+  <li><strong>PPTX 输出走 SVG 流水线</strong> — 版式更稳定，统一 Dify 品牌风格。旧 PPTX 流水线退役。 <span style="color:var(--fg-muted)">v2.24.0</span></li>
+  <li><strong>受众身份是输入，不是 slide 内容</strong> — pp-writer 不再把"我们说给 X 听"写到 slide 上，受众身份只作为创作约束。 <span style="color:var(--fg-muted)">v2.34.15</span></li>
+</ul>
+
+<h2>演讲交付：真正的演讲场景</h2>
+<ul>
+  <li><strong>真·全屏 + 双屏演讲者模式</strong> — 进入全屏后 ESC 退出；双屏插着投影仪时，电脑屏自动切到演讲者视图（备注 + 下一页预览），投影屏只显示当前 slide。 <span style="color:var(--fg-muted)">v2.25 段</span></li>
+  <li><strong>演讲者备注栏</strong> — 高度修好可滚动；备注里写的 Markdown（粗体、列表、链接）能正常渲染。 <span style="color:var(--fg-muted)">v2.16.0 + 后续修复</span></li>
+  <li><strong>编辑不再跳页</strong> — 在 deck 上做局部编辑、加批注、保存后，预览不会再"跳回第一页"。 <span style="color:var(--fg-muted)">v2.25 段</span></li>
+</ul>
+
+<h2>编辑与协作：本地修改更顺手</h2>
+<ul>
+  <li><strong>per-element diff + 批注高亮</strong> — 改完后能看到每一处具体差异，批注与改动联动。 <span style="color:var(--fg-muted)">v2.25 段</span></li>
+  <li><strong>保存后自动 summary</strong> — 编辑保存时自动生成"这次改了什么"的摘要，给 agent 接下来的迭代用。锚点批注 UI 上线。 <span style="color:var(--fg-muted)">v2.25 段</span></li>
+  <li><strong>Storyboard 编辑器更宽容</strong> — 旧文件带 YAML frontmatter 也能正常打开；统一渲染为 Markdown，去掉容易混淆的 card 视图。 <span style="color:var(--fg-muted)">v2.12.1 + v2.34.7</span></li>
+  <li><strong>PPTX 自由排版逃生口</strong> — 标准版式覆盖不了时可手动指定，避免被模板卡住。 <span style="color:var(--fg-muted)">v2.19.0</span></li>
+</ul>
+
+<h2>对话体验：流式与上传都更靠谱</h2>
+<ul>
+  <li><strong>上传进度条</strong> — 真实进度，不再是不动的 spinner。 <span style="color:var(--fg-muted)">v2.31 段</span></li>
+  <li><strong>上传 + 文本同时发</strong> — 不再出现重复消息或附件双显。 <span style="color:var(--fg-muted)">v2.27.0 + v2.34.0–v2.34.2</span></li>
+  <li><strong>不再被滚屏打断</strong> — Agent 流式输出时，你向上翻历史，不会被新消息拉回底部。 <span style="color:var(--fg-muted)">v2.30.0 + v2.34.4</span></li>
+  <li><strong>历史顺序对齐</strong> — Reload 后"agent 做了什么"和"你说了什么"按时间正确交错。 <span style="color:var(--fg-muted)">v2.34.3</span></li>
+  <li><strong>Agent 内心戏默认折叠</strong> — 工作思考过程用 <code>&lt;internal&gt;</code> 包起来，主聊天面板只留对你有用的；想看可点开。 <span style="color:var(--fg-muted)">v2.31 段</span></li>
+  <li><strong>inline 草稿卡片</strong> — 上传中文件、引用的 Confluence 页变成 inline 草稿卡片，发送前可单个删除。 <span style="color:var(--fg-muted)">v2.33.0</span></li>
+  <li><strong>聊天界面不再被密码管理器打扰</strong> — 浏览器密码管理器不会再误把聊天框当登录框弹自动填充。</li>
+</ul>
+
+<h2>管理与安全</h2>
+<ul>
+  <li><strong>后台配置页</strong> — 管理员可以在 UI 里设置 API keys（OpenAI / Anthropic / Pexels / Unsplash 等）、开关 feature flag、控制 skill 启用状态，不必再改 env 重启。 <span style="color:var(--fg-muted)">v2.17.0</span></li>
+  <li><strong>OAuth token 静态加密</strong> — 所有 connector 的 OAuth token 在数据库里加密存储，泄露风险大幅降低。 <span style="color:var(--fg-muted)">v2.23.0</span></li>
+  <li><strong>Confluence API V2</strong> — list-spaces 切到 V2 endpoint，错误信息直接透传给前端。 <span style="color:var(--fg-muted)">v2.25 段</span></li>
+</ul>
+
+<h2>Tulpa 与基础设施</h2>
+<ul>
+  <li><strong>.tulpa 单文件离线包</strong> — Tulpa 可独立打包、导出、导入，每个 tulpa 有自己的 SemVer 版本。便于跨环境同步、分享、回滚。 <span style="color:var(--fg-muted)">v2.34.14</span></li>
+  <li><strong>Deck 快照绑定 tulpa 版本</strong> — 每个 deck 记录当时用的 tulpa 版本号，便于追溯。 <span style="color:var(--fg-muted)">v2.20.0</span></li>
+</ul>
+
+<h2>稳定性</h2>
+<ul>
+  <li><strong>全局 ErrorBoundary</strong> — 前端任何异常不再让整个页面变白屏；production 也输出 source map 方便定位。 <span style="color:var(--fg-muted)">v2.32.0</span></li>
+  <li><strong>看板缩略图不再每次重载</strong> — 父组件 render 时缩略图 iframe 不再重挂。 <span style="color:var(--fg-muted)">v2.34.8</span></li>
+  <li><strong>批注弹窗不再被裁切</strong> — 右边缘点击时弹窗自动 clamp 到视口内。 <span style="color:var(--fg-muted)">v2.34.11</span></li>
+  <li><strong>Agent 工作中右侧预览不再闪现 _manifest.json 下载按钮</strong> — 一个生成中间状态的 UI 漏洞。 <span style="color:var(--fg-muted)">v2.34.14</span></li>
+</ul>
+
+<div class="check">
+检查你当前在哪个版本：访问 <code>https://pp.langgenius.app/api/health</code>，看 <code>version</code> 字段。当前 prod 应为 <strong>2.34.16</strong>。
+</div>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- EN                                                            -->
+<!-- ============================================================ -->
+<div class="lang" data-lang="en">
+
+<p>This week we focused on four lanes: generation quality, presentation delivery, chat experience, and security &amp; reliability. Items below are grouped by user impact; the engineering version numbers are listed inline as references.</p>
+
+<h2>Generation Quality: real assets, professional workflow</h2>
+<ul>
+  <li><strong>Real photo search (pp-image-search)</strong> — when a slide calls for a photo, PP now pulls from Unsplash / Pexels / Wikimedia Commons with photographer attribution and license info baked in. No more abstract gradients pretending to be visuals. <span style="color:var(--fg-muted)">v2.15.0</span></li>
+  <li><strong>Real brand logos (pp-brand-assets)</strong> — when you mention companies like Microsoft or Salesforce, PP caches their real logos automatically with license tracking. <span style="color:var(--fg-muted)">v2.14.0</span></li>
+  <li><strong>5 new output formats</strong> — posters, roll-up banners, brochures, social cards, video keyframes. Beyond decks, PP now produces these visual deliverables too. <span style="color:var(--fg-muted)">v2.15.0</span></li>
+  <li><strong>Speaker notes per slide</strong> — every slide now ships with a paired notes file, surfaced via a dedicated PowerPoint-style notes pane. <span style="color:var(--fg-muted)">v2.15.0 / v2.16.0</span></li>
+  <li><strong>Team mode is default</strong> — six specialist tulpas (writer, industry researcher, audience scout, narrative architect, visual designer, speaker-notes writer) collaborate on every deck. Complex briefs stay coherent; tight deadlines fan out automatically. <span style="color:var(--fg-muted)">v2.22.0 + v2.34.10</span></li>
+  <li><strong>Per-slide layout density</strong> — each slide picks cinematic vs slidedoc based on its content, instead of one mode for the whole deck. <span style="color:var(--fg-muted)">v2.34.10</span></li>
+  <li><strong>14 silent quality gates</strong> — Big Idea, source traceability, font-size &amp; contrast (WCAG), multi-stakeholder coverage, industry conventions, viewport fit, and more. Issues are fixed quietly; unfixable ones surface as one plain sentence — never a checklist. <span style="color:var(--fg-muted)">v2.13.0 onwards, complete at v2.21.0</span></li>
+  <li><strong>5 vertical industry references</strong> — healthcare, financial-services, government, manufacturing, enterprise-SaaS. Industry-specific landmines, conventions, and mandatory content baked in. <span style="color:var(--fg-muted)">v2.21.0</span></li>
+  <li><strong>PPTX export via SVG pipeline</strong> — more reliable layouts, consistent Dify brand styling. Legacy PPTX path retired. <span style="color:var(--fg-muted)">v2.24.0</span></li>
+  <li><strong>Audience is input, not output</strong> — pp-writer no longer prints "this is for X audience" onto the slides; audience identity is a creative constraint, not deck content. <span style="color:var(--fg-muted)">v2.34.15</span></li>
+</ul>
+
+<h2>Presentation Delivery: real presenter scenarios</h2>
+<ul>
+  <li><strong>Real fullscreen + dual-monitor presenter mode</strong> — ESC exits fullscreen. With a projector connected, your laptop screen auto-switches to the presenter view (notes + next-slide preview); the projector shows only the current slide. <span style="color:var(--fg-muted)">v2.25 range</span></li>
+  <li><strong>Speaker notes pane fixes</strong> — correct height, scrollable, and Markdown in notes (bold, lists, links) now renders properly. <span style="color:var(--fg-muted)">v2.16.0 + later fixes</span></li>
+  <li><strong>Edits don't scroll back to page 1</strong> — local edits, comments, and saves preserve the current preview slide position. <span style="color:var(--fg-muted)">v2.25 range</span></li>
+</ul>
+
+<h2>Editing &amp; Collaboration: smoother local revisions</h2>
+<ul>
+  <li><strong>Per-element diff + comment highlight</strong> — see precisely what changed in an edit; comments stay anchored to their target. <span style="color:var(--fg-muted)">v2.25 range</span></li>
+  <li><strong>Auto-summary on Save</strong> — when you save an edit, PP auto-generates a "what changed" summary for the agent's next iteration. Anchor-comment UI also shipped. <span style="color:var(--fg-muted)">v2.25 range</span></li>
+  <li><strong>Storyboard editor is more forgiving</strong> — legacy files with YAML frontmatter open cleanly; storyboard renders as Markdown consistently, the confusing card-view is gone. <span style="color:var(--fg-muted)">v2.12.1 + v2.34.7</span></li>
+  <li><strong>PPTX freeform layout escape hatch</strong> — when standard templates don't fit, override per-slide. <span style="color:var(--fg-muted)">v2.19.0</span></li>
+</ul>
+
+<h2>Chat Experience: streaming &amp; uploads, more reliable</h2>
+<ul>
+  <li><strong>Upload progress bar</strong> — real progress, not a frozen spinner. <span style="color:var(--fg-muted)">v2.31 range</span></li>
+  <li><strong>Upload-with-text sending</strong> — no more duplicate messages or doubled attachment cards. <span style="color:var(--fg-muted)">v2.27.0 + v2.34.0–v2.34.2</span></li>
+  <li><strong>Scrolling up isn't interrupted</strong> — while the agent streams, scrolling up to read history doesn't yank you back to the bottom. <span style="color:var(--fg-muted)">v2.30.0 + v2.34.4</span></li>
+  <li><strong>History order is correct</strong> — on reload, "what the agent did" and "what you said" interleave in proper chronological order. <span style="color:var(--fg-muted)">v2.34.3</span></li>
+  <li><strong>Agent's internal monologue is collapsed</strong> — process narration wrapped in <code>&lt;internal&gt;</code> tags is hidden by default; expandable on demand. Main chat stays focused. <span style="color:var(--fg-muted)">v2.31 range</span></li>
+  <li><strong>Inline draft cards</strong> — in-flight uploads and referenced Confluence pages render as inline draft cards above the composer, individually removable. <span style="color:var(--fg-muted)">v2.33.0</span></li>
+  <li><strong>No more password-manager interference</strong> — your browser's password manager no longer tries to autofill the chat composer.</li>
+</ul>
+
+<h2>Admin &amp; Security</h2>
+<ul>
+  <li><strong>Admin configuration page</strong> — set API keys (OpenAI / Anthropic / Pexels / Unsplash / …), toggle feature flags, enable/disable skills — all from the UI, no env-file editing or restart required. <span style="color:var(--fg-muted)">v2.17.0</span></li>
+  <li><strong>OAuth tokens encrypted at rest</strong> — all connector OAuth tokens are encrypted in the database. <span style="color:var(--fg-muted)">v2.23.0</span></li>
+  <li><strong>Confluence API V2</strong> — list-spaces moved to V2; upstream errors surfaced to the UI. <span style="color:var(--fg-muted)">v2.25 range</span></li>
+</ul>
+
+<h2>Tulpas &amp; Infrastructure</h2>
+<ul>
+  <li><strong>.tulpa portable bundle</strong> — tulpas can be packaged, exported, and imported as single offline files, each with its own SemVer version. Useful for cross-env sync, sharing, and rollback. <span style="color:var(--fg-muted)">v2.34.14</span></li>
+  <li><strong>Deck snapshots bind tulpa version</strong> — every deck records the tulpa version used at generation time for traceability. <span style="color:var(--fg-muted)">v2.20.0</span></li>
+</ul>
+
+<h2>Reliability</h2>
+<ul>
+  <li><strong>Global ErrorBoundary</strong> — frontend exceptions no longer white-screen the page; production source maps shipped for easier triage. <span style="color:var(--fg-muted)">v2.32.0</span></li>
+  <li><strong>Dashboard thumbnails stop reloading</strong> — slide thumbnails no longer remount every parent render. <span style="color:var(--fg-muted)">v2.34.8</span></li>
+  <li><strong>Comment popovers stay visible</strong> — popovers near the right edge clamp to the viewport instead of getting clipped. <span style="color:var(--fg-muted)">v2.34.11</span></li>
+  <li><strong>Transient _manifest.json card fixed</strong> — a fleeting download card appearing in the preview pane during the first seconds of generation is gone. <span style="color:var(--fg-muted)">v2.34.14</span></li>
+</ul>
+
+<div class="check">
+Check your current version: visit <code>https://pp.langgenius.app/api/health</code> and read the <code>version</code> field. Production should currently report <strong>2.34.16</strong>.
+</div>
+
+</div>
+
+<div class="footer">
+  Generated <span id="gen-date"></span> · <a href="https://github.com/Petrus-Han/PitchPilot">github.com/Petrus-Han/PitchPilot</a>
+</div>
+
+</div>
+
+<script>
+  // Language toggle
+  document.querySelectorAll('.lang-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.lang;
+      document.querySelectorAll('.lang-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.lang').forEach(div => div.classList.toggle('active', div.dataset.lang === lang));
+    });
+  });
+  // Default by browser language
+  if ((navigator.language || '').startsWith('en')) {
+    document.querySelector('.lang-tabs button[data-lang="en"]').click();
+  }
+  // Generation date
+  document.getElementById('gen-date').textContent = '2026-05-19';
+</script>
+
+</body>
+</html>
